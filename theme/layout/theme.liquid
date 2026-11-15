@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="{{ request.locale }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if product %}{{ product.name }} — {% elsif category %}{{ category.name }} — {% elsif page %}{{ page.title }} — {% elsif search %}{{ 'search.title' | t }} — {% endif %}{{ store.name }}</title>
+{% if product.meta_description %}<meta name="description" content="{{ product.meta_description }}">{% elsif category.meta_description %}<meta name="description" content="{{ category.meta_description }}">{% elsif store.tagline %}<meta name="description" content="{{ store.tagline }}">{% endif %}
+{% if store.favicon_url %}<link rel="icon" href="{{ store.favicon_url }}">{% endif %}
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=playfair-display:400,500,600,700|jost:400,500,600&display=swap">
+{{ 'theme.css' | asset_url | stylesheet_tag }}
+<style>:root{--theme-primary:{{ settings.color_primary }};--theme-accent:{{ settings.color_accent }};--theme-surface:{{ settings.color_surface }}}</style>
+{{ 'theme.js' | asset_url | script_tag }}
+</head>
+<body class="bg-white text-stone-900 antialiased">
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-50 focus:bg-white focus:px-4 focus:py-2">{{ 'general.skip' | t }}</a>
+{% section 'header' %}
+<main id="main">{{ content_for_layout }}</main>
+{% section 'footer' %}
+</body>
+</html>

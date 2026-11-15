@@ -1,0 +1,34 @@
+<section class="bg-[color:var(--theme-surface)]" style="background-color:{{ section.settings.background }}">
+  <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:py-16">
+    <div class="lg:col-span-5">
+      {% if section.settings.eyebrow != "" %}<p class="text-xs font-medium uppercase tracking-[0.28em] text-[color:var(--theme-accent)]">{{ section.settings.eyebrow }}</p>{% endif %}
+      <h1 class="mt-5 text-pretty text-4xl leading-[1.08] sm:text-5xl lg:text-6xl">{{ section.settings.heading }}</h1>
+      {% if section.settings.text != "" %}<p class="mt-6 max-w-md text-base leading-relaxed text-stone-600 sm:text-lg">{{ section.settings.text }}</p>{% endif %}
+      <div class="mt-9 flex flex-wrap items-center gap-6">
+        {% if section.settings.button_label != "" %}<a href="{{ section.settings.button_link | default: routes.products }}" class="bg-[var(--theme-primary)] px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-white transition hover:opacity-90">{{ section.settings.button_label }}</a>{% endif %}
+        {% if section.settings.link_label != "" %}<a href="{{ section.settings.link_url | default: routes.products }}" class="border-b border-stone-900 pb-1 text-xs font-semibold uppercase tracking-[0.2em] text-stone-900 hover:border-[color:var(--theme-accent)] hover:text-[color:var(--theme-accent)]">{{ section.settings.link_label }}</a>{% endif %}
+      </div>
+    </div>
+    <div class="lg:col-span-7"><div class="grid grid-cols-2 gap-4 sm:gap-6">
+      {%- for p in catalog[section.settings.source] limit: 2 -%}
+      <a href="{{ p.url }}" class="group block{% if forloop.last %} mt-10{% endif %}">
+        <div class="relative aspect-[3/4] overflow-hidden bg-stone-200">{% if p.images[0] %}<img src="{{ p.images[0] | image_url }}" alt="{{ p.name }}" width="900" height="1200"{% if forloop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %} class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]">{% endif %}</div>
+        <div class="mt-3 flex items-baseline justify-between gap-3 text-sm"><span class="truncate text-stone-700">{{ p.name }}</span><span class="shrink-0 font-medium">{{ p.price | money }}</span></div>
+      </a>
+      {%- endfor -%}
+    </div></div>
+  </div>
+</section>
+{% schema %}
+{"name":"Hero","category":"banners","settings":[
+  {"key":"eyebrow","type":"text","label":"Small text above","default":"New season","max_length":60},
+  {"key":"heading","type":"text","label":"Heading","default":"Pieces you will reach for, again and again.","max_length":120},
+  {"key":"text","type":"textarea","label":"Text","max_length":300},
+  {"key":"button_label","type":"text","label":"Button","default":"Shop the collection","max_length":40},
+  {"key":"button_link","type":"link","label":"Button link"},
+  {"key":"link_label","type":"text","label":"Second link","default":"New arrivals","max_length":40},
+  {"key":"link_url","type":"link","label":"Second link goes to"},
+  {"key":"source","type":"select","label":"Photos from","default":"newest","options":[{"value":"newest","label":"Newest products"},{"value":"featured","label":"Featured products"},{"value":"on_sale","label":"Products on sale"},{"value":"top_rated","label":"Best rated"}]},
+  {"key":"background","type":"color","label":"Background","hint":"Leave empty for the theme's photo background."}
+]}
+{% endschema %}

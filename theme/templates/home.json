@@ -1,0 +1,102 @@
+{
+  "sections": [
+    {
+      "id": "hero",
+      "type": "hero",
+      "settings": {
+        "text": "Considered essentials and statement pieces, cut well and made to last beyond a season."
+      }
+    },
+    {
+      "id": "categories",
+      "type": "category-tiles",
+      "settings": {}
+    },
+    {
+      "id": "sale",
+      "type": "product-row",
+      "settings": {
+        "heading": "The sale",
+        "subheading": "Reduced for a limited time",
+        "source": "on_sale"
+      }
+    },
+    {
+      "id": "wanted",
+      "type": "product-row",
+      "settings": {
+        "layout": "grid",
+        "eyebrow": "The edit",
+        "heading": "Most wanted",
+        "source": "top_rated",
+        "limit": 8
+      }
+    },
+    {
+      "id": "story",
+      "type": "story",
+      "settings": {
+        "text": "Every piece is chosen for fabric, fit and finish first \u2014 so it looks as good on the hundredth wear as it did on the first."
+      }
+    },
+    {
+      "id": "just-in",
+      "type": "product-row",
+      "settings": {
+        "heading": "Just in",
+        "subheading": "The latest arrivals, fresh off the rail",
+        "source": "newest"
+      }
+    },
+    {
+      "id": "newsletter",
+      "type": "newsletter",
+      "settings": {
+        "text": "First access to new collections, private sales and styling notes. Unsubscribe any time."
+      }
+    },
+    {
+      "id": "promises",
+      "type": "trust",
+      "settings": {},
+      "blocks": [
+        {
+          "id": "p1",
+          "type": "promise",
+          "settings": {
+            "icon": "truck",
+            "title": "Free shipping",
+            "text": "Tracked delivery on every order."
+          }
+        },
+        {
+          "id": "p2",
+          "type": "promise",
+          "settings": {
+            "icon": "sparkle",
+            "title": "Quality, checked",
+            "text": "Every piece inspected before it ships."
+          }
+        },
+        {
+          "id": "p3",
+          "type": "promise",
+          "settings": {
+            "icon": "return",
+            "title": "Easy exchanges",
+            "text": "Wrong size? Swap it within the returns window."
+          }
+        },
+        {
+          "id": "p4",
+          "type": "promise",
+          "settings": {
+            "icon": "chat",
+            "title": "Styling help",
+            "text": "Ask us about fit, fabric or sizing."
+          }
+        }
+      ]
+    }
+  ]
+}

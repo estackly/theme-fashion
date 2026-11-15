@@ -1,0 +1,59 @@
+{%- assign nav = menus[section.settings.menu] -%}
+<header class="sticky top-0 z-40" data-header>
+  {% if section.settings.announcement != "" %}<div class="bg-stone-950 text-stone-300"><div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2 text-xs sm:px-6">
+    <p class="flex items-center gap-1.5">{% render 'icon', name: 'sparkle', class: 'h-3.5 w-3.5' %}<span>{{ section.settings.announcement }}</span></p>
+    {% if section.settings.show_currency %}<span class="hidden text-stone-500 sm:inline">{{ request.currency }}</span>{% endif %}
+  </div></div>{% endif %}
+  <div class="border-b border-stone-200 bg-white">
+    <div class="mx-auto grid max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-4 px-4 py-4 sm:px-6 lg:py-5">
+      <div class="flex items-center gap-1">
+        <button type="button" data-menu-open aria-controls="store-menu" aria-expanded="false" aria-label="{{ 'header.menu' | t }}" class="-ms-2 flex items-center p-2 text-stone-800 hover:text-black xl:hidden">{% render 'icon', name: 'menu' %}</button>
+        <button type="button" data-search-toggle aria-controls="search-row" aria-expanded="false" aria-label="{{ 'header.search' | t }}" class="flex items-center gap-2 p-2 text-sm text-stone-700 hover:text-black">{% render 'icon', name: 'search' %}<span class="hidden text-xs uppercase tracking-[0.18em] lg:inline">{{ 'header.search' | t }}</span></button>
+      </div>
+      <a href="{{ routes.root }}" class="flex items-center justify-center">
+        {% if store.logo_url %}<img src="{{ store.logo_url }}" alt="{{ store.name }}" width="{{ section.settings.logo_width }}" height="48" style="width:{{ section.settings.logo_width }}px;height:auto">{% else %}<span class="font-display whitespace-nowrap text-xl tracking-[0.12em] text-stone-900 sm:text-3xl">{% render 'store-name', name: store.name, settings: settings %}</span>{% endif %}
+      </a>
+      <div class="flex items-center justify-end gap-0.5">
+        <a href="{% if customer %}{{ routes.account }}{% else %}{{ routes.login }}{% endif %}" class="flex items-center p-2 text-stone-700 hover:text-black" aria-label="{{ 'header.account' | t }}">{% render 'icon', name: 'user' %}</a>
+        <a href="{{ routes.wishlist }}" class="flex items-center p-2 text-stone-700 hover:text-black" aria-label="{{ 'header.wishlist' | t }}">{% render 'icon', name: 'heart' %}</a>
+        <a href="{{ routes.cart }}" class="relative flex items-center gap-2 p-2 text-stone-900 hover:text-black" aria-label="{{ 'header.bag' | t }}">{% render 'icon', name: 'bag' %}<span class="hidden text-xs uppercase tracking-[0.18em] lg:inline">{{ 'header.bag' | t }}</span>{% if cart.item_count > 0 %}<span class="absolute end-0 top-0 grid h-4 min-w-4 place-items-center rounded-full bg-[var(--theme-primary)] px-1 text-[10px] font-semibold text-white">{{ cart.item_count }}</span>{% endif %}</a>
+      </div>
+    </div>
+    <div id="search-row" class="mx-auto max-w-2xl px-4 pb-4" hidden>
+      <form action="{{ routes.search }}" method="get" role="search" class="flex items-stretch border border-stone-300 bg-stone-50 focus-within:border-stone-900 focus-within:bg-white">
+        <label for="header-search" class="sr-only">{{ 'header.search' | t }}</label>
+        <input id="header-search" type="search" name="q" maxlength="100" placeholder="{{ 'header.search_placeholder' | t }}" class="min-w-0 flex-1 border-0 bg-transparent px-4 py-2.5 text-sm focus:outline-none focus:ring-0">
+        <button type="submit" class="flex items-center bg-[var(--theme-primary)] px-4 text-white" aria-label="{{ 'header.search' | t }}">{% render 'icon', name: 'search' %}</button>
+      </form>
+    </div>
+    <nav class="mx-auto hidden max-w-7xl px-4 sm:px-6 xl:block" aria-label="{{ 'header.shop' | t }}">
+      <ul class="-mb-px flex flex-wrap justify-center gap-2">
+        <li><a href="{{ routes.products }}" class="flex items-center gap-1 border-b-2 border-transparent px-3 py-3 text-xs font-medium uppercase tracking-[0.16em] text-stone-600 hover:border-[color:var(--theme-primary)] hover:text-stone-900">{{ 'general.all_products' | t }}</a></li>
+        {%- if nav.size > 0 -%}
+          {%- for link in nav -%}{% render 'nav-item', label: link.label, url: link.url, children: link.children %}{%- endfor -%}
+        {%- else -%}
+          {%- for c in categories.all -%}{% render 'nav-item', label: c.name, url: c.url, children: c.children %}{%- endfor -%}
+        {%- endif -%}
+      </ul>
+    </nav>
+  </div>
+  <div id="store-menu" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-label="{{ 'header.menu' | t }}">
+    <div class="absolute inset-0 bg-stone-900/50" data-menu-close></div>
+    <div class="absolute inset-y-0 start-0 flex w-[85%] max-w-sm flex-col bg-white">
+      <div class="flex items-center justify-between border-b border-stone-200 px-4 py-3"><span class="font-display text-xl">{{ store.name }}</span><button type="button" data-menu-close class="p-2" aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button></div>
+      <nav class="flex-1 overflow-y-auto p-3"><ul class="space-y-1 text-sm">
+        <li><a href="{{ routes.products }}" class="block px-3 py-2.5 uppercase tracking-[0.16em]">{{ 'general.all_products' | t }}</a></li>
+        {%- if nav.size > 0 -%}{%- for link in nav -%}<li><a href="{{ link.url }}" class="block px-3 py-2.5 uppercase tracking-[0.16em]">{{ link.label }}</a></li>{%- endfor -%}
+        {%- else -%}{%- for c in categories.all -%}<li><a href="{{ c.url }}" class="block px-3 py-2.5 uppercase tracking-[0.16em]">{{ c.name }}</a></li>{%- endfor -%}{%- endif -%}
+      </ul></nav>
+    </div>
+  </div>
+</header>
+{% schema %}
+{"name":"Header","category":"layout","placement":"header","settings":[
+  {"key":"announcement","type":"text","label":"Announcement","max_length":160},
+  {"key":"show_currency","type":"toggle","label":"Show the currency","default":true},
+  {"key":"menu","type":"menu","label":"Menu","default":"main","hint":"Without links, the store's categories are shown."},
+  {"key":"logo_width","type":"range","label":"Logo width (px)","default":140,"min":60,"max":300,"step":4}
+]}
+{% endschema %}

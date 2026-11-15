@@ -1,0 +1,9 @@
+{
+  "sections": [
+    {
+      "id": "cart",
+      "type": "cart-main",
+      "settings": {}
+    }
+  ]
+}

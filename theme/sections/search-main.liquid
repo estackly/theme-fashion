@@ -1,0 +1,14 @@
+<section class="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+  <h1 class="text-3xl sm:text-4xl">{% if search.terms != "" %}{{ 'search.results_for' | t: terms: search.terms }}{% else %}{{ 'search.title' | t }}{% endif %}</h1>
+  <form action="{{ routes.search }}" method="get" role="search" class="mt-6 flex max-w-xl border border-stone-300">
+    <label for="search-q" class="sr-only">{{ 'header.search' | t }}</label>
+    <input id="search-q" type="search" name="q" value="{{ search.terms }}" maxlength="100" class="min-w-0 flex-1 border-0 px-4 py-3 text-sm focus:ring-0">
+    <button class="bg-[var(--theme-primary)] px-6 text-xs font-semibold uppercase tracking-[0.2em] text-white">{{ 'header.search' | t }}</button>
+  </form>
+  {% if search.results.size > 0 %}<div class="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">{% for p in search.results %}{% render 'product-card', product: p %}{% endfor %}</div>
+  {% elsif search.terms != "" %}<p class="mt-10 text-stone-500">{{ 'search.none' | t }}</p>{% endif %}
+  {% render 'pagination', pagination: pagination %}
+</section>
+{% schema %}
+{"name":"Search results","category":"products","settings":[]}
+{% endschema %}

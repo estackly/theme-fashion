@@ -1,0 +1,5 @@
+{% if pagination.prev_url or pagination.next_url %}<nav class="mt-12 flex items-center justify-center gap-6 text-xs font-semibold uppercase tracking-[0.2em]" aria-label="{{ 'general.pagination' | t }}">
+  {% if pagination.prev_url %}<a href="{{ pagination.prev_url }}" class="border-b border-stone-900 pb-0.5">← {{ 'general.previous' | t }}</a>{% endif %}
+  <span class="text-stone-500">{{ 'general.page' | t: number: pagination.page }}</span>
+  {% if pagination.next_url %}<a href="{{ pagination.next_url }}" class="border-b border-stone-900 pb-0.5">{{ 'general.next' | t }} →</a>{% endif %}
+</nav>{% endif %}

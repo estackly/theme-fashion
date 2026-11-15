@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+h1, h2 { font-family: "Playfair Display", ui-serif, Georgia, serif; font-weight: 500; letter-spacing: -0.01em; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Common section settings from the visual builder (docs/theme-sdk.md §4). */
+.es-padding-y-none { padding-block: 0; } .es-padding-y-sm { padding-block: 1rem; } .es-padding-y-md { padding-block: 0; }
+.es-padding-y-lg { padding-block: 2rem; } .es-padding-y-xl { padding-block: 4rem; }
+.es-margin-y-sm { margin-block: 1rem; } .es-margin-y-md { margin-block: 2rem; } .es-margin-y-lg { margin-block: 3rem; } .es-margin-y-xl { margin-block: 5rem; }
+.es-width-narrow > * { max-width: 56rem; margin-inline: auto; }
+@media (max-width: 639px) { .es-hide-mobile { display: none; } }
+@media (min-width: 640px) { .es-hide-desktop { display: none; } }

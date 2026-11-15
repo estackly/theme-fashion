@@ -1,0 +1,6 @@
+<li class="group relative shrink-0">
+  <a href="{{ url }}" class="flex items-center gap-1 border-b-2 border-transparent px-3 py-3 text-xs font-medium uppercase tracking-[0.16em] text-stone-600 hover:border-[color:var(--theme-primary)] hover:text-stone-900"{% if children.size > 0 %} aria-haspopup="true"{% endif %}>{{ label }}{% if children.size > 0 %} {% render 'icon', name: 'chevron' %}{% endif %}</a>
+  {% if children.size > 0 %}<div class="invisible absolute start-0 top-full z-50 pt-2 opacity-0 transition duration-150 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+    <ul class="min-w-[14rem] bg-white p-2 shadow-xl ring-1 ring-stone-900/5">{% for k in children %}<li><a href="{{ k.url }}" class="block px-3 py-2 text-sm text-stone-600 hover:bg-stone-50 hover:text-stone-900">{% if k.label %}{{ k.label }}{% else %}{{ k.name }}{% endif %}</a></li>{% endfor %}</ul>
+  </div>{% endif %}
+</li>

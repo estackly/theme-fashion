@@ -1,0 +1,7 @@
+<section class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+  <h1 class="text-3xl sm:text-4xl">{{ page.title }}</h1>
+  <div class="mt-8 space-y-4 text-sm leading-relaxed text-stone-700">{% for para in page.paragraphs %}<p>{{ para }}</p>{% endfor %}</div>
+</section>
+{% schema %}
+{"name":"Page","category":"text","settings":[]}
+{% endschema %}

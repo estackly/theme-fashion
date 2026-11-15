@@ -1,0 +1,25 @@
+{% render 'breadcrumbs', current: category.name, routes: routes %}
+<section class="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+  <h1 class="text-3xl sm:text-4xl">{{ category.name }}</h1>
+  {% if category.description %}<p class="mt-2 max-w-3xl text-sm text-stone-600">{{ category.description }}</p>{% endif %}
+  {% if category.children.size > 0 %}<nav class="mt-6" aria-label="{{ 'category.subcategories' | t }}"><ul class="no-scrollbar -mx-4 flex gap-3 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
+    {% for k in category.children %}<li class="w-28 shrink-0"><a href="{{ k.url }}" class="group block text-center"><span class="relative block aspect-square overflow-hidden bg-[color:var(--theme-surface)]">{% if k.cover_image_url %}<img src="{{ k.cover_image_url | image_url: 'thumb' }}" alt="" width="240" height="240" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105">{% endif %}</span><span class="mt-2 block text-sm leading-snug text-stone-800">{{ k.name }}</span></a></li>{% endfor %}
+  </ul></nav>{% endif %}
+  <form method="get" class="mt-8 flex items-center justify-between gap-4 border-y border-stone-200 py-3 text-sm">
+    <p class="text-stone-500">{{ 'category.count' | t: count: category.product_count }}</p>
+    <label class="flex items-center gap-2"><span class="text-xs uppercase tracking-[0.16em] text-stone-500">{{ 'category.sort' | t }}</span>
+      <select name="sort" onchange="this.form.submit()" class="border-stone-300 py-1.5 text-sm">
+        <option value="featured">{{ 'category.sort_featured' | t }}</option>
+        <option value="newest"{% if request.sort == 'newest' %} selected{% endif %}>{{ 'category.sort_newest' | t }}</option>
+        <option value="price_asc"{% if request.sort == 'price_asc' %} selected{% endif %}>{{ 'category.sort_price_asc' | t }}</option>
+        <option value="price_desc"{% if request.sort == 'price_desc' %} selected{% endif %}>{{ 'category.sort_price_desc' | t }}</option>
+      </select></label>
+    <noscript><button type="submit" class="underline">{{ 'category.apply' | t }}</button></noscript>
+  </form>
+  {% if products.size > 0 %}<div class="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">{% for p in products %}{% render 'product-card', product: p %}{% endfor %}</div>
+  {% else %}<p class="mt-10 text-stone-500">{{ 'category.empty' | t }}</p>{% endif %}
+  {% render 'pagination', pagination: pagination %}
+</section>
+{% schema %}
+{"name":"Category","category":"products","placement":"category","settings":[]}
+{% endschema %}

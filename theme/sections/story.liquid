@@ -1,0 +1,25 @@
+{%- assign pick = catalog.featured[0] -%}{%- unless pick -%}{%- assign pick = catalog.newest[0] -%}{%- endunless -%}
+<section class="bg-[#1c1917] text-stone-100">
+  <div class="mx-auto grid max-w-7xl items-center lg:grid-cols-2">
+    <div class="relative aspect-[4/5] overflow-hidden lg:aspect-auto lg:h-full lg:min-h-[34rem]">
+      {% if section.settings.image != "" %}<img src="{{ section.settings.image }}" alt="" width="1000" height="1250" loading="lazy" class="absolute inset-0 h-full w-full object-cover">
+      {% elsif pick.images[0] %}<img src="{{ pick.images[0] | image_url }}" alt="{{ pick.name }}" width="1000" height="1250" loading="lazy" class="absolute inset-0 h-full w-full object-cover">{% endif %}
+    </div>
+    <div class="px-6 py-14 sm:px-12 lg:px-16 lg:py-20">
+      {% if section.settings.eyebrow != "" %}<p class="text-xs font-medium uppercase tracking-[0.28em] text-[color:var(--theme-accent)]">{{ section.settings.eyebrow }}</p>{% endif %}
+      <h2 class="mt-5 text-4xl leading-tight text-white sm:text-5xl">{{ section.settings.heading }}</h2>
+      {% if section.settings.text != "" %}<p class="mt-6 max-w-md leading-relaxed text-stone-300">{{ section.settings.text }}</p>{% endif %}
+      {% if section.settings.button_label != "" %}<a href="{% if section.settings.button_link != "" %}{{ section.settings.button_link }}{% else %}{{ pick.url | default: routes.products }}{% endif %}" class="mt-9 inline-block bg-white px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-stone-900 transition hover:bg-stone-200">{{ section.settings.button_label }}</a>{% endif %}
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"Story","category":"text","settings":[
+  {"key":"image","type":"image","label":"Image","hint":"Leave empty for a featured product's photo."},
+  {"key":"eyebrow","type":"text","label":"Small text above","default":"The story","max_length":60},
+  {"key":"heading","type":"text","label":"Heading","default":"Made to be worn, not just bought.","max_length":120},
+  {"key":"text","type":"textarea","label":"Text","max_length":500},
+  {"key":"button_label","type":"text","label":"Button","default":"Discover the piece","max_length":40},
+  {"key":"button_link","type":"link","label":"Button link","hint":"Leave empty for the pictured product."}
+]}
+{% endschema %}

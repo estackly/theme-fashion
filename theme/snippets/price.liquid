@@ -1,0 +1,1 @@
+<span class="text-sm font-semibold">{{ product.price | money }}</span>{% if product.compare_at_price and product.compare_at_price.amount_minor > product.price.amount_minor %}<span class="text-xs text-stone-400 line-through">{{ product.compare_at_price | money }}</span>{% endif %}

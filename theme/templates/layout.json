@@ -1,0 +1,16 @@
+{
+  "header": {
+    "id": "header",
+    "type": "header",
+    "settings": {
+      "announcement": "Free delivery on orders over the threshold \u00b7 Easy exchanges"
+    }
+  },
+  "footer": {
+    "id": "footer",
+    "type": "footer",
+    "settings": {
+      "tagline": "Clothing, footwear and accessories, chosen for fabric, fit and finish."
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{%- assign img = product.images[0] -%}{%- assign img2 = product.images[1] -%}
+<div class="group flex h-full flex-col">
+  <div class="relative aspect-[3/4] overflow-hidden bg-[color:var(--theme-surface)]">
+    <a href="{{ product.url }}" class="absolute inset-0 z-10" aria-label="{{ product.name }}"></a>
+    {% if img %}<img src="{{ img | image_url: 'thumb' }}" alt="{{ product.name }}" width="600" height="800" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition duration-700{% if img2 %} group-hover:opacity-0{% endif %}">{% endif %}
+    {% if img2 %}<img src="{{ img2 | image_url: 'thumb' }}" alt="" width="600" height="800" loading="lazy" aria-hidden="true" class="absolute inset-0 h-full w-full object-cover opacity-0 transition duration-700 group-hover:opacity-100">{% endif %}
+    <div class="absolute start-3 top-3 flex flex-col items-start gap-1.5">
+      {%- if product.compare_at_price and product.compare_at_price.amount_minor > product.price.amount_minor -%}
+        {%- assign off = product.compare_at_price.amount_minor | minus: product.price.amount_minor | times: 100 | divided_by: product.compare_at_price.amount_minor | floor -%}
+        <span class="bg-[var(--theme-accent)] px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-white">-{{ off }}%</span>
+      {%- endif -%}
+    </div>
+    {% unless product.in_stock %}<span class="absolute inset-x-0 bottom-0 bg-white/90 py-2 text-center text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-500">{{ 'product.sold_out' | t }}</span>{% endunless %}
+    {% if product.in_stock %}<div class="absolute inset-x-0 bottom-0 z-20 hidden translate-y-full p-3 transition duration-300 group-hover:translate-y-0 lg:block">
+      <a href="{{ product.url }}" class="block w-full bg-white/95 px-4 py-3 text-center text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-900 backdrop-blur hover:bg-stone-900 hover:text-white">{% if product.variants.size > 0 %}{{ 'product.choose' | t }}{% else %}{{ 'product.view' | t }}{% endif %}</a>
+    </div>{% endif %}
+  </div>
+  <div class="flex flex-1 flex-col pt-3">
+    {% if product.category %}<p class="text-[11px] uppercase tracking-[0.16em] text-stone-400">{{ product.category }}</p>{% endif %}
+    <h3 class="mt-1 text-sm leading-snug text-stone-800"><a href="{{ product.url }}" class="hover:underline hover:underline-offset-4">{{ product.name }}</a></h3>
+    <div class="mt-1.5 flex flex-wrap items-baseline gap-x-2">{% render 'price', product: product %}</div>
+    {% if product.variants.size > 1 %}<p class="mt-1.5 text-xs text-stone-500">{{ product.variants | map: 'name' | join: ' · ' | truncate: 48 }}</p>{% endif %}
+  </div>
+</div>

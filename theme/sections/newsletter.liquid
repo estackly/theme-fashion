@@ -1,0 +1,21 @@
+<section id="newsletter" class="bg-[var(--theme-primary)] text-white">
+  <div class="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-12 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
+    <div class="max-w-xl"><h2 class="text-2xl">{{ section.settings.heading }}</h2>{% if section.settings.text != "" %}<p class="mt-2 text-sm text-white/80">{{ section.settings.text }}</p>{% endif %}</div>
+    <div class="w-full lg:max-w-md">
+      <form method="post" action="{{ routes.newsletter }}" class="flex flex-col gap-2 sm:flex-row">
+        <input type="hidden" name="_token" value="{{ csrf_token }}">
+        <label for="newsletter-email" class="sr-only">{{ 'newsletter.email' | t }}</label>
+        <input id="newsletter-email" type="email" name="email" required autocomplete="email" placeholder="{{ 'newsletter.email' | t }}" class="min-w-0 flex-1 border-0 px-4 py-3 text-sm text-stone-900 placeholder:text-stone-400 focus:ring-2 focus:ring-white">
+        <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
+        <button type="submit" class="bg-stone-900 px-6 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-white hover:bg-stone-800">{{ 'newsletter.subscribe' | t }}</button>
+      </form>
+      <p class="mt-2 text-xs text-white/60">{{ 'newsletter.privacy' | t }}</p>
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"Newsletter","category":"text","settings":[
+  {"key":"heading","type":"text","label":"Heading","default":"Join the list","max_length":120},
+  {"key":"text","type":"textarea","label":"Text","max_length":300}
+]}
+{% endschema %}

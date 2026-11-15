@@ -1,0 +1,79 @@
+{
+  "general": {
+    "skip": "Skip to content",
+    "home": "Home",
+    "all_products": "All products",
+    "shop_now": "Shop now",
+    "shop_all": "Shop all",
+    "close": "Close",
+    "breadcrumb": "Breadcrumb",
+    "pagination": "Pages",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {{ number }}"
+  },
+  "header": {
+    "menu": "Menu",
+    "search": "Search",
+    "search_placeholder": "Search for dresses, shirts, sneakers…",
+    "account": "Account",
+    "wishlist": "Wishlist",
+    "bag": "Bag",
+    "shop": "Shop"
+  },
+  "footer": {
+    "shop": "Shop",
+    "information": "Information",
+    "contact": "Contact",
+    "copyright": "© {{ name }}. All rights reserved.",
+    "currency": "Currency"
+  },
+  "product": {
+    "choose": "Choose size",
+    "view": "View product",
+    "sold_out": "Sold out",
+    "in_stock": "In stock",
+    "add": "Add to bag",
+    "quantity": "Quantity",
+    "related": "You may also like",
+    "image": "Show image {{ number }}"
+  },
+  "category": {
+    "subcategories": "Shop by sub-category",
+    "count": "{{ count }} products",
+    "sort": "Sort",
+    "sort_featured": "Featured",
+    "sort_newest": "Newest",
+    "sort_price_asc": "Price, low to high",
+    "sort_price_desc": "Price, high to low",
+    "apply": "Apply",
+    "empty": "Nothing here yet — check back soon."
+  },
+  "search": {
+    "title": "Search",
+    "results_for": "Results for “{{ terms }}”",
+    "none": "No products match your search. Try a different word."
+  },
+  "cart": {
+    "title": "Your bag",
+    "update": "Update",
+    "remove": "Remove",
+    "subtotal": "Subtotal",
+    "discount": "Discount",
+    "total": "Total",
+    "code": "Discount code",
+    "apply": "Apply",
+    "checkout": "Checkout",
+    "taxes": "Shipping and taxes are worked out at checkout.",
+    "empty": "Your bag is empty."
+  },
+  "newsletter": {
+    "email": "Your email address",
+    "subscribe": "Subscribe",
+    "privacy": "We only use your email to send you our newsletter."
+  },
+  "not_found": {
+    "title": "We couldn't find that page",
+    "text": "It may have moved, or the link may be wrong."
+  }
+}

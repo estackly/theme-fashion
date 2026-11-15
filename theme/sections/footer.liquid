@@ -1,0 +1,32 @@
+{%- assign links = menus[section.settings.menu] -%}
+<footer class="bg-stone-950 text-stone-400">
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+    <div class="grid gap-10 lg:grid-cols-4">
+      <div><p class="font-display text-2xl tracking-[0.12em] text-white">{% render 'store-name', name: store.name, settings: settings %}</p>
+        <p class="mt-4 text-sm text-stone-400">{% if section.settings.tagline != "" %}{{ section.settings.tagline }}{% else %}{{ store.tagline }}{% endif %}</p></div>
+      <div><p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-white">{{ 'footer.shop' | t }}</p>
+        <ul class="mt-4 space-y-2.5 text-sm"><li><a href="{{ routes.products }}" class="hover:text-white">{{ 'general.all_products' | t }}</a></li>
+        {% for l in links %}<li><a href="{{ l.url }}" class="hover:text-white">{{ l.label }}</a></li>{% endfor %}
+        <li><a href="{{ routes.cart }}" class="hover:text-white">{{ 'header.bag' | t }}</a></li></ul></div>
+      <div><p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-white">{{ 'footer.information' | t }}</p>
+        <ul class="mt-4 space-y-2.5 text-sm">{% for pol in store.policies %}<li><a href="{{ pol.url }}" class="hover:text-white">{{ pol.title }}</a></li>{% endfor %}</ul></div>
+      <div><p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-white">{{ 'footer.contact' | t }}</p>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          {% if store.contact.email %}<li><a href="mailto:{{ store.contact.email }}" class="hover:text-white">{{ store.contact.email }}</a></li>{% endif %}
+          {% if store.contact.phone %}<li><a href="tel:{{ store.contact.phone }}" class="hover:text-white">{{ store.contact.phone }}</a></li>{% endif %}
+          {% if store.contact.address %}<li>{{ store.contact.address }}</li>{% endif %}
+        </ul></div>
+    </div>
+    <div class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-stone-400">
+      <p>{{ 'footer.copyright' | t: name: store.name }}</p>
+      {% if store.currencies.size > 1 %}<form method="post" action="{{ routes.currency }}" class="flex items-center gap-2"><input type="hidden" name="_token" value="{{ csrf_token }}"><label for="footer-currency">{{ 'footer.currency' | t }}</label>
+        <select id="footer-currency" name="currency" onchange="this.form.submit()" class="border-white/20 bg-stone-900 py-1 text-xs text-white">{% for c in store.currencies %}<option value="{{ c }}"{% if c == request.currency %} selected{% endif %}>{{ c }}</option>{% endfor %}</select></form>{% endif %}
+    </div>
+  </div>
+</footer>
+{% schema %}
+{"name":"Footer","category":"layout","placement":"footer","settings":[
+  {"key":"tagline","type":"textarea","label":"Text under the store name","max_length":300,"hint":"Leave empty for the store's tagline."},
+  {"key":"menu","type":"menu","label":"Extra links","default":"footer"}
+]}
+{% endschema %}

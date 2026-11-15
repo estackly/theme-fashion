@@ -1,0 +1,39 @@
+{
+  "name": "Fashion",
+  "handle": "fashion",
+  "version": "1.0.0",
+  "api_version": "2026-11",
+  "author": "Estackly",
+  "description": "An editorial fashion theme: serif headlines, tall product photos and a calm, warm palette. The reference theme for the Estackly Theme SDK.",
+  "support_url": "https://developers.estackly.com",
+  "settings": [
+    {
+      "key": "color_primary",
+      "type": "color",
+      "label": "Primary",
+      "default": "#111111",
+      "group": "colours"
+    },
+    {
+      "key": "color_accent",
+      "type": "color",
+      "label": "Accent",
+      "default": "#b4532a",
+      "group": "colours"
+    },
+    {
+      "key": "color_surface",
+      "type": "color",
+      "label": "Photo background",
+      "default": "#f1eee9",
+      "group": "colours"
+    },
+    {
+      "key": "uppercase_name",
+      "type": "toggle",
+      "label": "Store name in capitals",
+      "default": true,
+      "group": "typography"
+    }
+  ]
+}
